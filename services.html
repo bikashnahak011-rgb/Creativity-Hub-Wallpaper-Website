@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c44569">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CH">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <title>Services - The Creative Wallpaper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Creativity Hub" style="height: 50px; width: auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display: none; flex-direction: column;">
+                <span class="logo-text">Creativity</span>
+                <span class="logo-hub">Hub</span>
+            </div>
+        </div>
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchBar" placeholder="Search wallpapers...">
+        </div>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </nav>
+
+    <header class="hero">
+        <h1>The Creative Wallpaper</h1>
+    </header>
+
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="services.html" style="color: #00a8ff;">Services</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <section class="content" style="margin-top: 0;">
+        <h2>Filter by Structure:</h2>
+        <div class="categories">
+            <div class="category-card" data-structure="all">
+                <h3>All</h3>
+            </div>
+            <div class="category-card" data-structure="mobile">
+                <h3>Mobile</h3>
+            </div>
+            <div class="category-card" data-structure="desktop">
+                <h3>Desktop/PC</h3>
+            </div>
+            <div class="category-card" data-structure="thumbnail">
+                <h3>Thumbnail</h3>
+            </div>
+            <div class="category-card" data-structure="logo">
+                <h3>Logo</h3>
+            </div>
+        </div>
+        <h2>All Wallpapers</h2>
+        <div class="gallery-grid" id="allWallpapers"></div>
+    </section>
+
+    <div class="modal" id="imageModal">
+        <div class="modal-content image-modal">
+            <span class="close">&times;</span>
+            <img id="modalImage" src="" alt="">
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button class="download-btn" id="likeBtn">❤️ Like</button>
+                <button class="download-btn" id="saveBtn">💾 Save</button>
+                <button class="download-btn" id="downloadBtn">Download</button>
+                <button class="download-btn" id="shareBtn" style="background: #4CAF50;">📤 Share</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading wallpapers...</p>
+            <p class="loading-subtext">Please wait while we fetch the wallpapers</p>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            if (typeof firebase === 'undefined') {
+                console.error('Firebase failed to load');
+            }
+        });
+    </script>
+    <script src="firebase-config.js"></script>
+    <script src="services.js"></script>
+
+    <footer class="footer">
+        <p>&copy; 2026 Creativity Hub | High Quality Wallpapers for Everyone</p>
+        <p>Nature • Anime • Aesthetic • AI • Animal • Car • Quotes</p>
+    </footer>
+
+    <button class="chatbot-btn" id="chatbotBtn">🤖</button>
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <h3>AI Assistant</h3>
+            <button class="chatbot-close" id="chatbotClose">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything...">
+            <button class="chat-send" id="chatSend">Send</button>
+        </div>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Logo</title>
+</head>
+<body>
+    <canvas id="canvas" width="400" height="300"></canvas>
+    <br>
+    <button onclick="downloadLogo()">Download Logo as PNG</button>
+    
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Background
+        ctx.fillStyle = '#1a1a2e';
+        ctx.fillRect(0, 0, 400, 300);
+        
+        // Draw image frame (gradient border)
+        const gradient1 = ctx.createLinearGradient(80, 80, 280, 220);
+        gradient1.addColorStop(0, '#ff6b6b');
+        gradient1.addColorStop(0.5, '#a855f7');
+        gradient1.addColorStop(1, '#06b6d4');
+        ctx.strokeStyle = gradient1;
+        ctx.lineWidth = 8;
+        ctx.roundRect(80, 80, 200, 140, 15);
+        ctx.stroke();
+        
+        // Draw mountains inside frame
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath();
+        ctx.moveTo(120, 180);
+        ctx.lineTo(160, 130);
+        ctx.lineTo(200, 180);
+        ctx.fill();
+        
+        ctx.fillStyle = '#06b6d4';
+        ctx.beginPath();
+        ctx.moveTo(170, 180);
+        ctx.lineTo(210, 120);
+        ctx.lineTo(250, 180);
+        ctx.fill();
+        
+        // Draw sun
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(240, 110, 15, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Draw brush/pen
+        const gradient2 = ctx.createLinearGradient(280, 150, 350, 220);
+        gradient2.addColorStop(0, '#ff6b6b');
+        gradient2.addColorStop(1, '#ec4899');
+        ctx.fillStyle = gradient2;
+        ctx.beginPath();
+        ctx.ellipse(315, 185, 15, 40, Math.PI / 4, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Draw swoosh
+        const gradient3 = ctx.createLinearGradient(100, 200, 320, 240);
+        gradient3.addColorStop(0, '#fbbf24');
+        gradient3.addColorStop(0.5, '#ec4899');
+        gradient3.addColorStop(1, '#a855f7');
+        ctx.strokeStyle = gradient3;
+        ctx.lineWidth = 20;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(100, 240);
+        ctx.quadraticCurveTo(200, 200, 320, 220);
+        ctx.stroke();
+        
+        function downloadLogo() {
+            const link = document.createElement('a');
+            link.download = 'logo.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>

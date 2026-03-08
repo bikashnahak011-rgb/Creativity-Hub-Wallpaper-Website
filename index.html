@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7877c6">
+    <meta name="description" content="Creativity Hub - Download high-quality wallpapers for mobile and desktop. Nature, Anime, Aesthetic, AI, and more categories.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Creativity Hub">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <title>Creativity Hub - High Quality Wallpapers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Creativity Hub" style="height: 50px; width: auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display: none; flex-direction: column;">
+                <span class="logo-text">Creativity</span>
+                <span class="logo-hub">Hub</span>
+            </div>
+        </div>
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchBar" placeholder="Search wallpapers...">
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <button class="dark-mode-btn" id="darkModeBtn">🌙</button>
+        </div>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </nav>
+
+    <header class="hero">
+        <h1>Welcome To Our Creativity Hub.</h1>
+    </header>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="#home" style="color: #00a8ff;">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <button class="dark-mode-btn mobile-dark-btn" id="mobileDarkModeBtn">🌙</button>
+    </nav>
+
+    <section class="upload-section">
+        <button class="upload-btn" id="uploadBtn">Upload Wallpaper</button>
+        <button class="upload-btn" id="viewSavedBtn" style="background: #ff6b6b; margin-left: 15px;">View Saved</button>
+    </section>
+
+    <section class="content">
+        <h2>Content:</h2>
+        <div class="categories">
+            <div class="category-card" data-category="nature">
+                <img src="https://img.freepik.com/free-photo/landscape-with-lake-sunset_395237-259.jpg?semt=ais_hybrid&w=740&q=80" alt="Nature" loading="lazy">
+                <h3>Nature</h3>
+            </div>
+            <div class="category-card" data-category="anime">
+                <img src="https://pbs.twimg.com/media/GoZkGUlWgAAT3l8?format=jpg&name=4096x4096" alt="Anime" loading="lazy">
+                <h3>Anime</h3>
+            </div>
+            <div class="category-card" data-category="aesthetic">
+                <img src="https://4kwallpapers.com/images/wallpapers/scenic-moon-4480x2520-11273.jpg" alt="Aesthetic" loading="lazy">
+                <h3>Aesthetic</h3>
+            </div>
+            <div class="category-card" data-category="car">
+                <img src="https://wallpaper-house.com/data/out/5/wallpaper2you_49916.jpg" alt="Car" loading="lazy">
+                <h3>Car</h3>
+            </div>
+            <div class="category-card" data-category="ai">
+                <img src="https://img.freepik.com/premium-photo/modern-cyber-technology-futuristic-robot-head-with-futuristic-cyberpunk-helmet-background-wallpaper-ai-generated-image_1087980-7862.jpg?semt=ais_hybrid&w=740&q=80" alt="AI Generated" loading="lazy">
+                <h3>AI Generated</h3>
+            </div>
+            <div class="category-card" data-category="quest">
+                <img src="https://i.pinimg.com/736x/d1/f3/50/d1f3505d9cc7792bacf80524f37168bc.jpg" alt="Quotes" loading="lazy">
+                <h3>Quotes</h3>
+            </div>
+            <div class="category-card" data-category="animal">
+                <img src="https://picfiles.alphacoders.com/401/401672.jpg" alt="Animal" loading="lazy">
+                <h3>Animal</h3>
+            </div>
+            <div class="category-card" data-category="movies">
+                <img src="https://wallpapercat.com/w/full/3/e/9/123811-1920x1080-desktop-full-hd-stranger-things-background.jpg" alt="Movies" loading="lazy">
+                <h3>Movies</h3>
+            </div>
+            <div class="category-card" data-category="hd">
+                <img src="https://wallpapercave.com/wp/wp6503529.jpg" alt="HD Wallpaper" loading="lazy">
+                <h3>HD Wallpaper</h3>
+            </div>
+            <div class="category-card" data-category="god">
+                <img src="https://img.freepik.com/free-photo/painting-representing-krishna_23-2151073153.jpg?semt=ais_rp_50_assets&w=740&q=80" alt="God" loading="lazy">
+                <h3>GOD</h3>
+            </div>
+            <div class="category-card" data-category="game">
+                <img src="https://wallpaper-house.com/data/out/10/wallpaper2you_420383.jpg" alt="Game Pictures" loading="lazy">
+                <h3>Game Pictures</h3>
+            </div>
+            <div class="category-card" data-category="city">
+                <img src="https://wallpaper-house.com/data/out/12/wallpaper2you_572055.jpg" alt="City/Town" loading="lazy">
+                <h3>City/Town</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery" style="display: none;">
+        <button class="back-btn" id="backBtn">← Back</button>
+        <h2 id="galleryTitle">Category</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="gallery" id="savedGallery" style="display: none;">
+        <button class="back-btn" id="savedBackBtn">← Back</button>
+        <h2>Saved Wallpapers</h2>
+        <div class="gallery-grid" id="savedGalleryGrid"></div>
+    </section>
+
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Upload Wallpaper</h2>
+            <form id="uploadForm">
+                <input type="file" id="fileInput" accept="image/*" multiple required>
+                <div id="fileCount" style="color: #7877c6; font-size: 14px; margin-top: -10px;"></div>
+                <select id="categorySelect" required>
+                    <option value="">Select Category</option>
+                    <option value="nature">Nature</option>
+                    <option value="anime">Anime</option>
+                    <option value="aesthetic">Aesthetic</option>
+                    <option value="car">Car</option>
+                    <option value="ai">AI</option>
+                    <option value="quest">Quest</option>
+                    <option value="animal">Animal</option>
+                    <option value="movies">Movies</option>
+                    <option value="hd">HD Wallpaper</option>
+                    <option value="god">God</option>
+                    <option value="game">Game Pictures</option>
+                    <option value="city">City/Town</option>
+                </select>
+                <input type="text" id="titleInput" placeholder="Wallpaper Title (optional)">
+                <select id="structureSelect" required>
+                    <option value="">Select Structure Category</option>
+                    <option value="mobile">Mobile</option>
+                    <option value="desktop">Desktop/PC</option>
+                    <option value="thumbnail">Thumbnail</option>
+                    <option value="logo">Logo</option>
+                </select>
+                <button type="submit">Upload</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="imageModal">
+        <div class="modal-content image-modal">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle" style="margin-bottom: 10px; color: #333;"></h3>
+            <p id="modalDescription" style="margin-bottom: 20px; color: #666; font-size: 14px;"></p>
+            <img id="modalImage" src="" alt="">
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button class="download-btn" id="likeBtn">❤️ Like</button>
+                <button class="download-btn" id="saveBtn">💾 Save</button>
+                <button class="download-btn" id="downloadBtn">Download</button>
+                <button class="download-btn" id="shareBtn" style="background: #4CAF50;">📤 Share</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Uploading wallpaper...</p>
+            <p class="loading-subtext">Please wait, this may take a moment on slow connections</p>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script>
+        // Wait for Firebase to load before initializing
+        window.addEventListener('load', function() {
+            if (typeof firebase === 'undefined') {
+                console.error('Firebase failed to load');
+                alert('Error: Unable to connect to database. Please refresh the page.');
+            }
+        });
+    </script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+
+    <footer class="footer">
+        <p>&copy; 2026 Creativity Hub | High Quality Wallpapers for Everyone</p>
+        <p>Nature • Anime • Aesthetic • AI • Animal • Car • Quotes • God • Game • City</p>
+    </footer>
+
+    <button class="chatbot-btn" id="chatbotBtn">🤖</button>
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <h3>AI Assistant</h3>
+            <button class="chatbot-close" id="chatbotClose">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything...">
+            <button class="chat-send" id="chatSend">Send</button>
+        </div>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>

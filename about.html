@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c44569">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CH">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <title>About - Creativity Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Creativity Hub" style="height: 50px; width: auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display: none; flex-direction: column;">
+                <span class="logo-text">Creativity</span>
+                <span class="logo-hub">Hub</span>
+            </div>
+        </div>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </nav>
+
+    <header class="hero">
+        <h1>About Us</h1>
+    </header>
+
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html" style="color: #00a8ff;">About</a>
+    </nav>
+
+    <section class="about-content">
+        <div class="college-info">
+            <div class="college-logo-text">B</div>
+            <h2>Bikash Nahak</h2>
+            <p class="developer-title">Frontend Developer</p>
+            <h3>RIT College</h3>
+            <p class="college-location">Berhampur 761003</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@Bikashgaming65-abc" target="_blank" rel="noopener noreferrer" class="social-btn youtube">
+                    <span>📺</span> YouTube
+                </a>
+                <a href="https://www.instagram.com/bikash_xion?igsh=NnQ4b2VwejZqOWw=" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+                    <span>📷</span> Instagram
+                </a>
+            </div>
+        </div>
+        <div class="about-text">
+            <p>Welcome to our wallpaper website, a place where creativity and beautiful visuals come together. Our mission is to provide high-quality wallpapers that make your phone, tablet, or desktop screen look stylish and inspiring.</p>
+
+            <p>Our collection includes a variety of categories such as Nature wallpapers with beautiful landscapes and scenery, Anime wallpapers for anime lovers, and Aesthetic wallpapers that bring a modern and artistic look to your screen. We also provide unique AI-generated wallpapers, creative Animal wallpapers, powerful Car wallpapers, and inspiring Quote wallpapers that can motivate you every day.</p>
+
+            <p>Every wallpaper on our website is selected to give users high resolution and great visual quality. We focus on providing wallpapers that are simple to download and perfect for personalizing your device.</p>
+
+            <p>Our goal is to keep updating the website with new and trending wallpapers so that users can always find something fresh and exciting.</p>
+
+            <p>Thank you for visiting our website. Explore our collection and find the perfect wallpaper that matches your style.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Creativity Hub | High Quality Wallpapers for Everyone</p>
+        <p>Nature • Anime • Aesthetic • AI • Animal • Car • Quotes</p>
+    </footer>
+
+    <button class="chatbot-btn" id="chatbotBtn">🤖</button>
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <h3>AI Assistant</h3>
+            <button class="chatbot-close" id="chatbotClose">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything...">
+            <button class="chat-send" id="chatSend">Send</button>
+        </div>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>
